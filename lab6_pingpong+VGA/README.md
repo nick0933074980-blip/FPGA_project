@@ -36,6 +36,8 @@
 
 ## 3. 系統架構與訊號流向
 
+![Lab 6 系統架構圖](./architecture.png)
+
 本系統由頂層模組 `homework4` 串接多個子模組構成：
 
 1. **按鍵去彈跳 `bt_bound (u4, u5)`**：分別處理右玩家（`button[0]`）與左玩家（`button[1]`）的按鍵訊號，消除彈跳後輸出單週期脈衝 `right_button_out_w` 與 `left_button_out_w`。任一按鍵按下皆會透過 OR 閘產生 `start_game_w` 啟動遊戲。
