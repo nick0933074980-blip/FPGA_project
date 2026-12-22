@@ -29,7 +29,6 @@
 
 ## 3. 系統架構與訊號流向
 
-> **提示**：若要在 GitHub 網頁顯示架構圖，請將簡報第 3 頁的 RTL 架構圖另存為 `architecture.png` 並放在同一個資料夾中。
 
 ![HW-4 系統架構圖](./architecture.png)
 
