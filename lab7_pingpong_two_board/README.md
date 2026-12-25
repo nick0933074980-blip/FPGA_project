@@ -74,7 +74,7 @@
 
 1. **三級同步器與邊緣偵測**：
    * 使用 `rx_sync[2:0]` 對外部輸入 `link_in` 取樣：`rx_level = rx_sync[1]` 代表穩定電位，`rx_fall = !rx_sync[1] && rx_sync[2]` 則捕捉脈衝結束的**負緣瞬間**，在負緣時依據累計的 `rx_high_cnt` 解碼該脈衝是「傳球」還是「得分」。
-   * **例外**：`remote_rst_trig` 在高電位期間只要 `rx_high_cnt >= THRESHOLD_RST`（$0.45\text{ s}$）就會**立即觸發重置**，不需等待負緣，以確保在任何狀態下都能最優先響應重置。
+   * **例外**：`remote_rst_trig` 在高電位期間只要 `rx_high_cnt >= THRESHOLD_RST`($0.45s)就會**立即觸發重置**，不需等待負緣，以確保在任何狀態下都能最優先響應重置。
 
 2. **發送後保護窗（`guard_cnt`）**：
    * 當本板正在發送（`tx_cnt > 0`）或剛發送／重置完成後，`guard_cnt` 會倒數 `GUARD_CYCLES = 100,000`（約 $1\text{ ms}$）。
@@ -104,7 +104,7 @@
   * 右板：球正往右飛（`ball_dir == 1`）且抵達最右端 `LED0`（`8'b0000_0001`）。
 * **提早揮拍失分**：若 `hit_btn && !is_valid_hit`，代表球還在半路玩家就提前揮拍，直接判對方加 1 分、啟動 `tx_cnt <= PULSE_SCORE` 送出 $0.30\text{ s}$ 失分脈衝給對方，並退回 `S_WAIT`。
 * **合法擊球鎖存（`hit_latch`）**：玩家只要在球停留在端點的 $0.25\text{ s}$ 視窗內按下按鍵，就會將 `hit_latch` 鎖存為 `1`；等到下一次 `move_tick` 到來時，檢查 `hit_latch || hit_btn` 為真即可成功反彈球體並反轉 `ball_dir`。
-* **跨板傳球**：當球體朝對方板子移動並抵達交界處（左板的 `LED0` 或右板的 `LED7`）時，於 `move_tick` 觸發 `tx_cnt <= PULSE_BALL`（$0.10\text{ s}$）、熄滅本板 LED，並切換回 `S_WAIT` 將球權交給對方。
+* **跨板傳球**：當球體朝對方板子移動並抵達交界處（左板的 `LED0` 或右板的 `LED7`）時，於 `move_tick` 觸發 `tx_cnt <= PULSE_BALL`(0.10s)、熄滅本板 LED，並切換回 `S_WAIT` 將球權交給對方。
 
 #### (4) `S_GAMEOVER`（遊戲結束與比分顯示）
 * 當任一方分數達到 `WIN_SCORE = 5` 分，且**最後一顆失分長脈衝已發送完畢（`tx_cnt == 27'd0`）**後，才會進入 `S_GAMEOVER`。
