@@ -85,13 +85,13 @@
 
 ![起始與切換波形圖](./wave_start.png)
 
-* `0 ns ~ 3 ns`：`rst = 1`，`cnt1` 維持 `00`（$0$）、`cnt2` 維持 `375`（$253$）。
-* `5 ns ~ 95 ns`：`rst = 0` 後，每個 `clk` 正緣 `cnt1` 依序從 `00` $\rightarrow$ `01` $\rightarrow$ `02` $\rightarrow \dots \rightarrow$ `07` $\rightarrow$ `10`（$8$） $\rightarrow$ `11`（$9$）遞增，期間 `cnt2` 保持在 `375`。
-* `105 ns` 後：`cnt1` 達上限並歸零回到 `00`，同時狀態機切換啟動 `counter2`，`cnt2` 開始依序下數：`374`（$252$） $\rightarrow$ `373`（$251$） $\rightarrow$ `372`（$250$） $\rightarrow$ `371`（$249$） $\rightarrow$ `370`（$248$） $\rightarrow$ `367`（$247$）。
+* `0 ns ~ 3 ns`：`rst = 1`，`cnt1` 維持 `00`（0）、`cnt2` 維持 `375`（253）。
+* `5 ns ~ 95 ns`：`rst = 0` 後，每個 `clk` 正緣 `cnt1` 依序從 `00` $\rightarrow$ `01` $\rightarrow$ `02` $\rightarrow \dots \rightarrow$ `07` $\rightarrow$ `10`（8） $\rightarrow$ `11`（9）遞增，期間 `cnt2` 保持在 `375`。
+* `105 ns` 後：`cnt1` 達上限並歸零回到 `00`，同時狀態機切換啟動 `counter2`，`cnt2` 開始依序下數：`374`（252） $\rightarrow$ `373`（251） $\rightarrow$ `372`（250） $\rightarrow$ `371`（249） $\rightarrow$ `370`（248） $\rightarrow$ `367`（247）。
 
 #### (2) `cnt2` 結束與回到 `cnt1` 循環點 (`2,360 ns ~ 2,510 ns`)
 
 ![結束與循環波形圖](./wave_end.png)
 
-* `2,360 ns ~ 2,460 ns`：`cnt2` 持續下數至終點 `025`（$21$） $\rightarrow$ `024`（$20$） $\rightarrow$ `023`（$19$） $\rightarrow$ `022`（$18$） $\rightarrow$ `021`（$17$），期間 `cnt1` 保持在 `00`。
-* `2,465 ns` 後：`cnt2` 抵達下限 `021`（$17$）後重置回 `375`（$253$），狀態機再次切換回 `s1`，`cnt1` 重新從 `00` $\rightarrow$ `01` $\rightarrow$ `02` $\rightarrow$ `03` $\rightarrow$ `04` 開始新一輪上數循環，驗證設計邏輯完全正確。
+* `2,360 ns ~ 2,460 ns`：`cnt2` 持續下數至終點 `025`（21） $\rightarrow$ `024`（20） $\rightarrow$ `023`（19） $\rightarrow$ `022`（18） $\rightarrow$ `021`（17），期間 `cnt1` 保持在 `00`。
+* `2,465 ns` 後：`cnt2` 抵達下限 `021`（17）後重置回 `375`（253），狀態機再次切換回 `s1`，`cnt1` 重新從 `00` $\rightarrow$ `01` $\rightarrow$ `02` $\rightarrow$ `03` $\rightarrow$ `04` 開始新一輪上數循環，驗證設計邏輯完全正確。
