@@ -109,5 +109,5 @@
 #### (4) `S_GAMEOVER`（遊戲結束與比分顯示）
 * 當任一方分數達到 `WIN_SCORE = 5` 分，且**最後一顆失分長脈衝已發送完畢（`tx_cnt == 27'd0`）**後，才會進入 `S_GAMEOVER`。
 * 進入後將 LED 以二進位形式編碼顯示雙方分數：
-  $$\text{led}[7:0] = \{1\text{'b0},\ \text{left\_point}[2:0],\ 1\text{'b0},\ \text{right\_point}[2:0]\}$$
+  {led}[7:0] = {1'b0, left_point[2:0], 1'b0, right_point[2:0]}
 * 並隨著每次 `move_tick` 交替明滅閃爍，直到任一板按下 `BTNC` 同步重置。
