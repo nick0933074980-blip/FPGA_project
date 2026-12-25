@@ -19,6 +19,7 @@
 | **Lab 4** | [`lab4_VGA`](./lab4_VGA) | **VGA 移動變色方塊**：640×480@60Hz 掃描、邊界反彈與 5 色循環 | 實機驗證 | [前往 YouTube 觀看](https://youtube.com/shorts/W6ev11xE8og?feature=share) |
 | **Lab 5** | [`lab5_pingpong`](./lab5_pingpong) | **雙人 LED 乒乓球遊戲**：發球／擊球／犯規判定與 5 分制 VGA 計分板 | 實機驗證 | [前往 YouTube 觀看](https://youtube.com/shorts/_2NNiiHup-w?feature=share) |
 | **Lab 6** | [`lab6_pingpong+VGA`](./lab6_pingpong+VGA) | **乒乓球遊戲 + VGA 同步顯示**：上半部同步 8 顆球位變色、下半部紅藍底七段計分板 | 實機驗證 | [前往 YouTube 觀看](https://youtu.be/dxlvNxsr6mY) |
+| **Lab 7** | [`lab7_pingpong_two_board`](.lab7_pingpong_two_board) | **雙版乒乓球** : 發球／擊球／犯規判定與 5 分制 LED顯示與板子互傳 | 實機驗證 | [前往 YouTube 觀看](https://youtube.com/shorts/uGxWaGPchSI?feature=share) |
 
 ---
 
@@ -32,4 +33,5 @@ FPGA_project/
 ├── lab4_VGA/                   # VGA 顯示與碰撞變色方塊
 ├── lab5_pingpong/              # 雙人 LED 乒乓球遊戲與計分板
 ├── lab6_pingpong+VGA/          # 乒乓球遊戲整合 VGA 同步球位顯示
+├── lab7_pingpong_two_board/    # 雙板乒乓球
 └── README.md                   # 專案總覽與 Demo 影片連結
